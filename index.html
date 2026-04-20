@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amesoeur — L'amour à la congolaise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Epilogue:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --noir: #0A0608;
+      --bordeaux: #6B1A2A;
+      --bordeaux-mid: #8B2335;
+      --rouge: #C0392B;
+      --or: #C9A84C;
+      --or-light: #E8C96A;
+      --or-pale: #F5E6B8;
+      --creme: #FBF5E8;
+      --brun: #2A1A10;
+      --muted: #8A7060;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Epilogue', sans-serif;
+      background: var(--noir);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: .4;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(10, 6, 8, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 600;
+      color: var(--white); text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--or); font-style: italic; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: rgba(255,255,255,0.6);
+      font-size: .85rem; font-weight: 500; letter-spacing: .04em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--or); }
+
+    .nav-cta {
+      background: var(--or) !important;
+      color: var(--noir) !important;
+      padding: .6rem 1.4rem !important;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      opacity: 1 !important;
+      transition: transform .2s, box-shadow .2s !important;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,.35) !important; }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 5vw 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(107,26,42,.6) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 20% 20%, rgba(107,26,42,.2) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 30%, rgba(201,168,76,.08) 0%, transparent 60%),
+        var(--noir);
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 820px; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      border: 1px solid rgba(201,168,76,.4);
+      color: var(--or);
+      font-size: .72rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase;
+      padding: .45rem 1.2rem; border-radius: 100px;
+      margin-bottom: 2rem;
+      opacity: 0; animation: fadeUp .6s .2s ease forwards;
+    }
+
+    .hero-heart {
+      font-size: 2.5rem; display: block; margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp .6s .3s ease forwards;
+      filter: drop-shadow(0 0 20px rgba(201,168,76,.4));
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 600; line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp .7s .4s ease forwards;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--or);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300; color: rgba(255,255,255,.6);
+      line-height: 1.7; max-width: 560px; margin: 0 auto 2.5rem;
+      opacity: 0; animation: fadeUp .7s .55s ease forwards;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 4rem;
+      opacity: 0; animation: fadeUp .7s .7s ease forwards;
+    }
+
+    .btn-primary {
+      background: var(--or);
+      color: var(--noir);
+      border: none; cursor: pointer;
+      font-family: 'Epilogue', sans-serif;
+      font-size: .95rem; font-weight: 700;
+      padding: .95rem 2.2rem; border-radius: 100px;
+      transition: transform .2s, box-shadow .2s;
+      text-decoration: none; display: inline-block;
+      letter-spacing: .02em;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,.4); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.25); cursor: pointer;
+      font-family: 'Epilogue', sans-serif;
+      font-size: .95rem; font-weight: 500;
+      padding: .95rem 2.2rem; border-radius: 100px;
+      transition: border-color .2s, transform .2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--or); color: var(--or); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(201,168,76,.15);
+      opacity: 0; animation: fadeUp .7s .85s ease forwards;
+    }
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 600; color: var(--or);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: .75rem; color: rgba(255,255,255,.45);
+      letter-spacing: .06em; text-transform: uppercase; margin-top: .4rem;
+    }
+
+    /* ---- PHONE MOCKUP SECTION ---- */
+    .phones-section {
+      padding: 6rem 5vw;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      position: relative;
+    }
+    .phones-section::before {
+      content: '';
+      position: absolute; left: 0; right: 0; top: 50%;
+      height: 600px; transform: translateY(-50%);
+      background: radial-gradient(ellipse 60% 80% at 30% 50%, rgba(107,26,42,.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .phones-text { position: relative; z-index: 1; }
+    .section-label {
+      font-size: .72rem; font-weight: 600; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--or);
+      margin-bottom: .8rem; display: block;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600; line-height: 1.15;
+      letter-spacing: -0.02em; margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--or); }
+    .section-body {
+      color: rgba(255,255,255,.55); font-size: .95rem; line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Phone mockup */
+    .phones-visual {
+      position: relative; display: flex; justify-content: center;
+      align-items: center; min-height: 520px;
+    }
+
+    .phone {
+      width: 220px; height: 460px;
+      background: linear-gradient(160deg, #1A0F12 0%, #0D0709 100%);
+      border-radius: 36px;
+      border: 1px solid rgba(201,168,76,.2);
+      box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(201,168,76,.1), inset 0 1px 0 rgba(255,255,255,.05);
+      overflow: hidden;
+      position: relative;
+    }
+    .phone.phone-back {
+      position: absolute;
+      transform: rotate(-8deg) translateX(-60px) translateY(20px) scale(.92);
+      opacity: .7;
+      z-index: 0;
+    }
+    .phone.phone-front { z-index: 1; }
+
+    .phone-notch {
+      width: 80px; height: 22px;
+      background: var(--noir); border-radius: 0 0 14px 14px;
+      margin: 0 auto;
+    }
+    .phone-screen { padding: 1rem; }
+    .phone-app-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1rem;
+    }
+    .phone-app-name {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--or); font-size: 1rem; font-weight: 600; font-style: italic;
+    }
+    .phone-profile-card {
+      background: linear-gradient(180deg, rgba(107,26,42,.3) 0%, rgba(10,6,8,.8) 100%);
+      border-radius: 18px;
+      padding: 1rem;
+      border: 1px solid rgba(201,168,76,.15);
+      margin-bottom: .75rem;
+    }
+    .phone-avatar {
+      width: 100%; height: 140px;
+      background: linear-gradient(135deg, #6B1A2A, #C9A84C);
+      border-radius: 12px; margin-bottom: .75rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .phone-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600; color: var(--white);
+    }
+    .phone-info { font-size: .7rem; color: rgba(255,255,255,.4); margin-top: .2rem; }
+    .phone-tags {
+      display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .6rem;
+    }
+    .phone-tag {
+      background: rgba(201,168,76,.15); color: var(--or);
+      font-size: .6rem; font-weight: 600; letter-spacing: .04em;
+      padding: .2rem .5rem; border-radius: 100px;
+    }
+    .phone-actions {
+      display: flex; justify-content: center; gap: 1rem; margin-top: .5rem;
+    }
+    .phone-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .phone-btn.pass { background: rgba(255,255,255,.08); }
+    .phone-btn.like { background: var(--or); }
+
+    /* ---- FEATURES ---- */
+    .features {
+      padding: 6rem 5vw;
+      background: linear-gradient(180deg, transparent, rgba(107,26,42,.15), transparent);
+    }
+    .features-header { text-align: center; margin-bottom: 4rem; }
+
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(201,168,76,.12);
+      border-radius: 20px; padding: 2rem;
+      transition: border-color .2s, transform .25s, background .2s;
+      position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--or), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .feature-card:hover {
+      border-color: rgba(201,168,76,.3);
+      transform: translateY(-4px);
+      background: rgba(255,255,255,.05);
+    }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      font-size: 2rem; margin-bottom: 1.2rem; display: block;
+    }
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600; color: var(--white);
+      margin-bottom: .6rem;
+    }
+    .feature-desc {
+      font-size: .88rem; color: rgba(255,255,255,.45); line-height: 1.65;
+    }
+
+    /* ---- FORFAIT BOLINGO ---- */
+    .bolingo {
+      padding: 6rem 5vw;
+      position: relative;
+    }
+
+    .bolingo-inner {
+      background: linear-gradient(135deg, rgba(107,26,42,.4) 0%, rgba(42,10,16,.6) 50%, rgba(10,6,8,.8) 100%);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 32px;
+      padding: 4rem;
+      position: relative; overflow: hidden;
+    }
+    .bolingo-inner::after {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.12), transparent 70%);
+    }
+
+    .bolingo-header { margin-bottom: 3rem; }
+    .bolingo-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 600;
+      line-height: 1.15;
+    }
+    .bolingo-title em { font-style: italic; color: var(--or); }
+
+    .bolingo-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-bottom: 3rem;
+    }
+
+    .bolingo-card {
+      background: rgba(0,0,0,.3);
+      border: 1px solid rgba(201,168,76,.15);
+      border-radius: 20px; padding: 1.8rem;
+      transition: border-color .2s, transform .2s;
+      position: relative;
+    }
+    .bolingo-card.featured {
+      border-color: var(--or);
+      background: rgba(201,168,76,.08);
+    }
+    .bolingo-card:hover { border-color: rgba(201,168,76,.4); transform: translateY(-3px); }
+
+    .bolingo-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--or); color: var(--noir);
+      font-size: .65rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+      padding: .25rem .9rem; border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .bolingo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--or);
+      margin-bottom: .6rem;
+    }
+    .bolingo-data { font-size: 1.8rem; font-weight: 700; color: var(--white); line-height: 1; }
+    .bolingo-data-label { font-size: .7rem; color: rgba(255,255,255,.4); margin-bottom: .8rem; }
+    .bolingo-price { font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: .3rem; }
+    .bolingo-commission { font-size: .75rem; color: var(--or); }
+
+    .bolingo-telecoms {
+      display: flex; gap: 2rem; align-items: center;
+      padding-top: 2rem; border-top: 1px solid rgba(201,168,76,.15);
+      flex-wrap: wrap;
+    }
+    .bolingo-telecoms-label {
+      font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+    }
+    .telecom-pill {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 100px; padding: .5rem 1.2rem;
+      font-size: .85rem; font-weight: 600; color: rgba(255,255,255,.7);
+      transition: border-color .2s, color .2s;
+    }
+    .telecom-pill:hover { border-color: var(--or); color: var(--or); }
+
+    /* ---- TESTIMONIALS ---- */
+    .testimonials { padding: 6rem 5vw; }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testi-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(201,168,76,.1);
+      border-radius: 20px; padding: 1.8rem;
+      transition: transform .25s;
+    }
+    .testi-card:hover { transform: translateY(-3px); }
+    .testi-heart { color: var(--or); font-size: 1.2rem; margin-bottom: 1rem; }
+    .testi-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; line-height: 1.65; color: rgba(255,255,255,.8);
+      font-style: italic; margin-bottom: 1.2rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: .75rem; }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--bordeaux), var(--or));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700; font-size: .9rem; color: var(--white);
+    }
+    .testi-name { font-weight: 600; font-size: .85rem; color: var(--white); }
+    .testi-role { font-size: .72rem; color: rgba(255,255,255,.4); }
+
+    /* ---- CTA FINAL ---- */
+    .cta-section {
+      margin: 0 5vw 6rem;
+      background: linear-gradient(135deg, rgba(107,26,42,.5), rgba(42,10,16,.8));
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 32px; padding: 5rem 4rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(201,168,76,.12) 0%, transparent 70%);
+    }
+    .cta-section .section-label { display: block; text-align: center; margin-bottom: .8rem; }
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 600;
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+    .cta-section h2 em { font-style: italic; color: var(--or); }
+    .cta-section p { color: rgba(255,255,255,.5); font-size: 1rem; margin-bottom: 2.5rem; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: rgba(0,0,0,.5);
+      border-top: 1px solid rgba(201,168,76,.1);
+      padding: 4rem 5vw 2.5rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand p {
+      font-size: .85rem; color: rgba(255,255,255,.35); line-height: 1.6; margin-top: .8rem;
+    }
+    .footer-col h4 {
+      font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--or); margin-bottom: 1rem; font-weight: 700;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .footer-col ul a {
+      text-decoration: none; color: rgba(255,255,255,.35);
+      font-size: .82rem; transition: color .2s;
+    }
+    .footer-col ul a:hover { color: var(--or); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.05);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .75rem; color: rgba(255,255,255,.2);
+    }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-8deg) translateX(-60px) scale(.92); }
+      50% { transform: translateY(-12px) rotate(-8deg) translateX(-60px) scale(.92); }
+    }
+
+    .phone.phone-back { animation: float 5s ease-in-out infinite; }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .bolingo-grid { grid-template-columns: 1fr; }
+      .phones-section { grid-template-columns: 1fr; }
+      .phones-visual { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Ame<span>sœur</span></a>
+  <ul class="nav-links">
+    <li><a href="#fonctionnement">Comment ça marche</a></li>
+    <li><a href="#bolingo">Forfait Bolingo</a></li>
+    <li><a href="#temoignages">Témoignages</a></li>
+    <li><a href="#inscription" class="nav-cta">Rejoindre →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">🇨🇩 La première app de rencontres congolaise</span>
+    <span class="hero-heart">♥</span>
+    <h1>L'amour à la<br/><em>congolaise</em></h1>
+    <p class="hero-sub">
+      Trouvez votre âme sœur parmi des millions de Congolais authentiques. En français, en lingala, à votre prix — avec le Forfait Bolingo.
+    </p>
+    <div class="hero-actions">
+      <a href="#inscription" class="btn-primary">Télécharger gratuitement</a>
+      <a href="#fonctionnement" class="btn-secondary">Découvrir →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">105M</div>
+        <div class="hero-stat-label">Habitants en RDC</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">62%</div>
+        <div class="hero-stat-label">Moins de 25 ans</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">48M</div>
+        <div class="hero-stat-label">Abonnés mobile actifs</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">0</div>
+        <div class="hero-stat-label">Apps rencontres locales</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHONES + INTRO -->
+<section class="phones-section" id="fonctionnement">
+  <div class="phones-text reveal">
+    <span class="section-label">Notre mission</span>
+    <h2 class="section-title">Rencontres <em>authentiques</em>,<br/>pensées pour la RDC</h2>
+    <p class="section-body">
+      Tinder, Bumble, Badoo — ces apps ne sont pas faites pour vous. Interface en anglais, coûts en devises étrangères, profils étrangers. Amesoeur est différente : conçue en RDC, par des Congolais, pour des Congolais. En français et en lingala, légère en data, et accessible grâce au Forfait Bolingo.
+    </p>
+    <a href="#inscription" class="btn-primary">Commencer gratuitement</a>
+  </div>
+  <div class="phones-visual reveal" style="transition-delay:.2s">
+    <div class="phone phone-back">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="phone-app-header">
+          <span class="phone-app-name">Amesœur</span>
+          <span style="color:rgba(255,255,255,.3); font-size:.75rem">Goma</span>
+        </div>
+        <div class="phone-profile-card">
+          <div class="phone-avatar">👩🏿</div>
+          <div class="phone-name">Grâce M., 26</div>
+          <div class="phone-info">Kinshasa · Enseignante</div>
+          <div class="phone-tags">
+            <span class="phone-tag">Famille</span>
+            <span class="phone-tag">Musique</span>
+            <span class="phone-tag">Lingala</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone phone-front">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="phone-app-header">
+          <span class="phone-app-name">Amesœur</span>
+          <span style="color:rgba(255,255,255,.3); font-size:.75rem">Kinshasa</span>
+        </div>
+        <div class="phone-profile-card">
+          <div class="phone-avatar">👨🏿</div>
+          <div class="phone-name">Patrick K., 31</div>
+          <div class="phone-info">Lubumbashi · Ingénieur</div>
+          <div class="phone-tags">
+            <span class="phone-tag">Sérieux</span>
+            <span class="phone-tag">Sport</span>
+            <span class="phone-tag">Foi</span>
+          </div>
+        </div>
+        <div class="phone-actions">
+          <div class="phone-btn pass">✕</div>
+          <div class="phone-btn like">♥</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="fonctionnalites">
+  <div class="features-header reveal">
+    <span class="section-label">Fonctionnalités</span>
+    <h2 class="section-title" style="color:var(--white)">Tout pour trouver<br/><em>l'âme sœur</em></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <span class="feature-icon">❤️</span>
+      <div class="feature-title">Profils authentiques</div>
+      <p class="feature-desc">Vérification par numéro de téléphone local. Bio, photo, ville, langue. Zéro faux profil. Amesoeur garantit l'authenticité de chaque membre.</p>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:.1s">
+      <span class="feature-icon">🔍</span>
+      <div class="feature-title">Matching intelligent</div>
+      <p class="feature-desc">Algorithme basé sur la proximité géographique, les intérêts, la langue et les valeurs culturelles. Famille, religion, projets de vie — ce qui compte vraiment.</p>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:.2s">
+      <span class="feature-icon">💬</span>
+      <div class="feature-title">Messagerie légère</div>
+      <p class="feature-desc">Chat optimisé pour les connexions lentes. Messages vocaux courts, photos compressées. L'app complète pèse moins de 2 Mo. Pour toute la RDC.</p>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:.3s">
+      <span class="feature-icon">🛡️</span>
+      <div class="feature-title">Sécurité & Confidentialité</div>
+      <p class="feature-desc">Chiffrement de bout en bout des messages. Flou automatique des photos jusqu'au match mutuel. Mode incognito disponible. Vos données restent vôtres.</p>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:.4s">
+      <span class="feature-icon">🌐</span>
+      <div class="feature-title">Mode hors-ligne</div>
+      <p class="feature-desc">Consultez les profils déjà chargés sans connexion. Synchronisation automatique lors de la reconnexion. Adapté aux zones à couverture instable.</p>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:.5s">
+      <span class="feature-icon">🎉</span>
+      <div class="feature-title">Événements Amesoeur</div>
+      <p class="feature-desc">Soirées rencontres, brunchs et afterworks organisés à Kinshasa, Lubumbashi et Goma. Rencontrez vos matchs en vrai, dans un cadre sécurisé et festif.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FORFAIT BOLINGO -->
+<section class="bolingo" id="bolingo">
+  <div class="bolingo-inner reveal">
+    <div class="bolingo-header">
+      <span class="section-label">Innovation exclusive</span>
+      <h2 class="bolingo-title">Le Forfait <em>Bolingo</em> —<br/>L'amour sans se ruiner</h2>
+      <p class="section-body" style="margin-top:1rem; max-width:600px;">
+        En partenariat avec Vodacom, Airtel et Orange, Amesoeur propose un bundle data dédié. Accédez à l'app sans consommer votre data personnelle. Un modèle unique en Afrique centrale.
+      </p>
+    </div>
+    <div class="bolingo-grid">
+      <div class="bolingo-card reveal">
+        <div class="bolingo-name">Bolingo Essentiel</div>
+        <div class="bolingo-data">500 Mo</div>
+        <div class="bolingo-data-label">data dédiée Amesoeur · 7 jours</div>
+        <div class="bolingo-price">500 CDF</div>
+        <div class="bolingo-commission">~0,17 USD · Commission Amesoeur incluse</div>
+      </div>
+      <div class="bolingo-card featured reveal" style="transition-delay:.1s">
+        <div class="bolingo-badge">⭐ Populaire</div>
+        <div class="bolingo-name">Bolingo Standard</div>
+        <div class="bolingo-data">2 Go</div>
+        <div class="bolingo-data-label">data dédiée Amesoeur · 30 jours</div>
+        <div class="bolingo-price">1 500 CDF</div>
+        <div class="bolingo-commission">~0,52 USD · Commission Amesoeur incluse</div>
+      </div>
+      <div class="bolingo-card reveal" style="transition-delay:.2s">
+        <div class="bolingo-name">Bolingo Premium</div>
+        <div class="bolingo-data">Illimité</div>
+        <div class="bolingo-data-label">+ 1 Go bonus · 30 jours</div>
+        <div class="bolingo-price">3 000 CDF</div>
+        <div class="bolingo-commission">~1,03 USD · Commission Amesoeur incluse</div>
+      </div>
+    </div>
+    <div class="bolingo-telecoms">
+      <span class="bolingo-telecoms-label">Partenaires telecoms</span>
+      <span class="telecom-pill">Vodacom</span>
+      <span class="telecom-pill">Airtel</span>
+      <span class="telecom-pill">Orange</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="temoignages">
+  <div style="text-align:center; margin-bottom:3rem;" class="reveal">
+    <span class="section-label">Témoignages</span>
+    <h2 class="section-title">Ils ont trouvé l'<em>amour</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-heart">♥♥♥♥♥</div>
+      <p class="testi-quote">« J'avais essayé Tinder mais je ne trouvais personne de Kinshasa. Sur Amesoeur, en deux semaines j'ai rencontré quelqu'un qui partage mes valeurs. On se marie en décembre. »</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JM</div>
+        <div>
+          <div class="testi-name">Jean-Marc Lukusa</div>
+          <div class="testi-role">Kinshasa · Ingénieur</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.1s">
+      <div class="testi-heart">♥♥♥♥♥</div>
+      <p class="testi-quote">« Le Forfait Bolingo change tout. Avant je ne pouvais pas me permettre d'utiliser des apps de rencontre tous les jours. Maintenant c'est inclus dans mon forfait Vodacom. »</p>
+      <div class="testi-author">
+        <div class="testi-avatar">GN</div>
+        <div>
+          <div class="testi-name">Grace Nzinga</div>
+          <div class="testi-role">Lubumbashi · Étudiante</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.2s">
+      <div class="testi-heart">♥♥♥♥♥</div>
+      <p class="testi-quote">« En lingala, en français, les profils sont vrais. J'ai trouvé une femme sérieuse qui cherche une relation durable comme moi. Amesoeur comprend notre culture. »</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PK</div>
+        <div>
+          <div class="testi-name">Pascal Kabongo</div>
+          <div class="testi-role">Goma · Entrepreneur</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="inscription">
+  <span class="section-label">Rejoindre Amesoeur</span>
+  <h2>Votre âme sœur<br/>vous <em>attend</em>.</h2>
+  <p>Téléchargez gratuitement. Créez votre profil en 2 minutes. Commencez à matcher dès aujourd'hui.</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-primary">📱 Télécharger sur Android</a>
+    <a href="#" class="btn-secondary">🍎 Bientôt sur iOS</a>
+  </div>
+  <p style="margin-top:1.5rem; font-size:.78rem; color:rgba(255,255,255,.25);">
+    ❤ Bolingo ya solo — L'amour véritable · RDC
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#">Ame<span>sœur</span></a>
+      <p>La première application de rencontres sérieuses dédiée aux Congolais. En français, en lingala, à votre prix.</p>
+    </div>
+    <div class="footer-col">
+      <h4>L'app</h4>
+      <ul>
+        <li><a href="#">Télécharger</a></li>
+        <li><a href="#">Fonctionnalités</a></li>
+        <li><a href="#">Forfait Bolingo</a></li>
+        <li><a href="#">Amesoeur Premium</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Entreprise</h4>
+      <ul>
+        <li><a href="#">À propos</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Événements</a></li>
+        <li><a href="#">Partenaires</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Confidentialité</a></li>
+        <li><a href="#">Mentions légales</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Amesoeur © 2026 — Kinshasa, République Démocratique du Congo</span>
+    <span>Fait avec ♥ pour les cœurs congolais</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 40 ? '0 4px 30px rgba(0,0,0,.4)' : 'none';
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
